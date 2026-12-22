@@ -1,0 +1,201 @@
+.pa-module {
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    color:#171c25;
+}
+
+.pa-header,
+.pa-actions {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.pa-header h2,
+.pa-header h3 {
+    margin:0;
+}
+
+.pa-header p {
+    color:#64748b;
+    margin:5px 0;
+}
+
+.pa-module button {
+    border:1px solid #d5d9df;
+    background:#fff;
+    color:#171c25;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.pa-module button:hover {
+    background:#f7f6f2;
+    border-color:#deb435;
+}
+
+.pa-module button:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.pa-kpis {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:12px;
+}
+
+.pa-kpis article {
+    padding:18px;
+    background:#fff;
+    border:1px solid #e2e5e9;
+    border-top:3px solid #deb435;
+    border-radius:8px;
+}
+
+.pa-kpis span {
+    display:block;
+    color:#64748b;
+    font-size:12px;
+}
+
+.pa-kpis strong {
+    display:block;
+    font-size:28px;
+    margin-top:8px;
+}
+
+.pa-filtres {
+    display:flex;
+    align-items:end;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:16px;
+    background:#fff;
+    border:1px solid #e2e5e9;
+    border-radius:8px;
+}
+
+.pa-filtres label {
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    font-size:12px;
+}
+
+.pa-filtres input,
+.pa-filtres select {
+    min-height:36px;
+    border:1px solid #d5d9df;
+    border-radius:6px;
+    padding:7px;
+    background:#fff;
+    color:#171c25;
+    max-width:240px;
+}
+
+.pa-filtres input {
+    width:260px;
+}
+
+.pa-table-wrap {
+    overflow-x:auto;
+    border:1px solid #e2e5e9;
+    border-radius:8px;
+}
+
+.pa-table {
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    font-size:12px;
+}
+
+.pa-table th {
+    text-align:left;
+    background:#171c25;
+    color:#fff;
+    padding:12px;
+    white-space:nowrap;
+}
+
+.pa-table td {
+    border-bottom:1px solid #e2e5e9;
+    padding:12px;
+    vertical-align:middle;
+}
+
+.pa-table tr:hover td {
+    background:#f7f6f2;
+}
+
+.pa-table small {
+    display:block;
+    color:#64748b;
+    margin-top:5px;
+}
+
+.pa-row-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px;
+    min-width:200px;
+}
+
+.pa-row-actions button {
+    font-size:11px;
+    padding:5px 8px;
+}
+
+.pa-erreur {
+    padding:12px;
+    background:#fef2f2;
+    color:#b91c1c;
+    border:1px solid #fecaca;
+    border-radius:6px;
+}
+
+.pa-overlay {
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:#0008;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.pa-dialog {
+    background:#fff;
+    border-radius:10px;
+    padding:24px;
+    width:min(750px,95vw);
+    max-height:85vh;
+    overflow:auto;
+}
+
+.pa-complement {
+    padding:12px;
+    border:1px solid #e2e5e9;
+    border-radius:6px;
+    margin-bottom:8px;
+}
+
+/* ACTIONS_PARC_MODULE2 */
+
+.pa-restitution {
+    background:#deb435 !important;
+    color:#171c25 !important;
+    border:1px solid #deb435 !important;
+    font-weight:600;
+}
+
+.pa-restitution:hover {
+    background:#c9a02c !important;
+}
+

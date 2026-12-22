@@ -1,0 +1,122 @@
+.catalogue-stock {
+    margin:24px;
+    padding:24px;
+    background:#fff;
+    color:#171c25;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+}
+
+.catalogue-stock h2 {
+    margin-top:0;
+}
+
+.cs-toolbar {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin:12px 0;
+}
+
+.catalogue-stock button {
+    background:#DEB435;
+    color:#171c25;
+    border:0;
+    border-radius:6px;
+    padding:10px 14px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.catalogue-stock button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.catalogue-stock input:not([type=checkbox]),
+.catalogue-stock select {
+    border:1px solid #d1d5db;
+    border-radius:6px;
+    padding:10px;
+    background:#fff;
+    color:#171c25;
+    min-width:0;
+}
+
+.cs-form {
+    margin:20px 0;
+    padding:20px;
+    background:#f7f6f2;
+    border:1px solid #e5e7eb;
+    border-radius:8px;
+}
+
+.cs-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:16px;
+}
+
+.cs-grid label {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.cs-grid input[type=checkbox] {
+    align-self:flex-start;
+}
+
+.cs-scroll {
+    overflow-x:auto;
+}
+
+.catalogue-stock table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+
+.catalogue-stock th,
+.catalogue-stock td {
+    padding:10px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:left;
+}
+
+.catalogue-stock th {
+    background:#f7f6f2;
+}
+
+.cs-search {
+    width:100%;
+    max-width:450px;
+    margin-bottom:15px;
+}
+
+.cs-error {
+    color:#991b1b;
+    background:#fee2e2;
+    padding:12px;
+    border-radius:6px;
+}
+
+.cs-success {
+    color:#166534;
+    background:#dcfce7;
+    padding:12px;
+    border-radius:6px;
+}
+
+.catalogue-stock pre {
+    overflow:auto;
+    max-height:350px;
+    font-size:12px;
+}
+
+.catalogue-stock details {
+    margin:12px 0;
+}

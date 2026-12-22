@@ -1,0 +1,90 @@
+.cp-container {
+  padding: 20px;
+}
+
+.cp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cp-header h2 {
+  margin: 0;
+}
+
+.cp-header p {
+  color: #64748b;
+  margin: 6px 0;
+}
+
+.cp-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.cp-kpi {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 12px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.cp-kpi span {
+  color: #475569;
+  font-size: 13px;
+}
+
+.cp-kpi strong {
+  font-size: 30px;
+}
+
+.cp-kpi.danger strong {
+  color: #dc2626;
+}
+
+.cp-kpi.warning strong {
+  color: #b45309;
+}
+
+.cp-kpi.neutral strong {
+  color: #475569;
+}
+
+.cp-kpi.selected {
+  border-color: #7353c7;
+  box-shadow: 0 0 0 2px #7353c733;
+}
+
+.cp-group {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.cp-group h4 {
+  margin: 0;
+  padding: 14px;
+  background: #fff1f2;
+  color: #b91c1c;
+}
+
+.cp-error {
+  color: #dc2626;
+  padding: 12px;
+}
+
+.cp-ok {
+  color: #15803d;
+  padding: 16px;
+}

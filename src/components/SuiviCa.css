@@ -1,0 +1,131 @@
+.suivi-ca-v1{
+    padding:20px;
+    color:inherit;
+}
+.ca-toolbar{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:15px 0;
+}
+.ca-kpis{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:14px;
+}
+.ca-kpis article,.ca-form{
+    border:1px solid #dfe3eb;
+    border-radius:12px;
+    background:#fff;
+    color:#171c25;
+    padding:18px;
+}
+.ca-kpis strong{
+    display:block;
+    font-size:24px;
+    margin-top:10px;
+}
+.suivi-ca-v1 button{
+    border:0;
+    background:#635bce;
+    color:#fff;
+    padding:9px 14px;
+    border-radius:7px;
+    cursor:pointer;
+}
+.suivi-ca-v1 button:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}
+.suivi-ca-v1 input,.suivi-ca-v1 select{
+    border:1px solid #cfd5df;
+    border-radius:7px;
+    padding:9px;
+    max-width:100%;
+}
+.ca-form{
+    margin:16px 0;
+}
+.ca-form label{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin:10px 0;
+}
+.ca-form button{
+    margin:6px;
+}
+.ca-months{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:12px;
+}
+.ca-table-wrap{
+    overflow:auto;
+    margin-top:16px;
+}
+.ca-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    color:#171c25;
+}
+.ca-table th,.ca-table td{
+    padding:12px;
+    border-bottom:1px solid #e6e9ef;
+    text-align:left;
+}
+.ca-table th{
+    background:#f3f4f8;
+    white-space:nowrap;
+}
+.ca-negative,.ca-error{
+    color:#b91c1c;
+}
+.ca-positive,.ca-success{
+    color:#15803d;
+}
+.ca-error,.ca-success,.ca-note{
+    padding:12px;
+    border-radius:7px;
+    background:#f3f4f8;
+    margin:10px 0;
+}
+.ca-note{color:#475569}
+.ca-search{
+    width:340px;
+    margin-top:10px;
+}
+
+/* MODULE 8 - DETAIL FINANCIER */
+.ca-months.ca-months-detail{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+.ca-month-row,.ca-month-head{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1.3fr;
+    align-items:center;
+    gap:12px;
+    padding:9px;
+    border-bottom:1px solid #e5e7eb;
+}
+.ca-month-row input{
+    width:100%;
+    box-sizing:border-box;
+}
+.ca-negative{
+    color:#b91c1c;
+    font-weight:600;
+}
+.ca-positive{
+    color:#15803d;
+    font-weight:600;
+}
+@media(max-width:700px){
+    .ca-month-row,.ca-month-head{
+        grid-template-columns:1fr 1fr;
+    }
+}

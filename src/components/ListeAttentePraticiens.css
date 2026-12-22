@@ -1,0 +1,272 @@
+.lap-container {
+    padding:24px;
+    color:#171c25;
+}
+
+.lap-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-bottom:20px;
+}
+
+.lap-header h1 {
+    margin:0;
+    font-size:26px;
+}
+
+.lap-header p {
+    color:#64748b;
+    margin:8px 0;
+}
+
+.lap-kpis {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:14px;
+    margin-bottom:24px;
+}
+
+.lap-kpi {
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    padding:18px;
+}
+
+.lap-kpi span {
+    display:block;
+    font-size:13px;
+    color:#64748b;
+}
+
+.lap-kpi strong {
+    display:block;
+    font-size:30px;
+    margin-top:10px;
+}
+
+.lap-panel {
+    background:white;
+    padding:20px;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.lap-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:15px;
+}
+
+.lap-container label {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.lap-container input,
+.lap-container select,
+.lap-container textarea {
+    min-width:0;
+    padding:10px;
+    border:1px solid #d1d5db;
+    border-radius:6px;
+    background:white;
+    color:#171c25;
+    font:inherit;
+}
+
+.lap-container textarea {
+    min-height:80px;
+    resize:vertical;
+}
+
+.lap-container button {
+    background:#DEB435;
+    color:#171c25;
+    border:0;
+    border-radius:6px;
+    padding:10px 14px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.lap-container button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.lap-container .lap-secondary {
+    background:#e5e7eb;
+}
+
+.lap-item {
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr .5fr 1.2fr auto;
+    gap:10px;
+    align-items:end;
+    background:#f7f6f2;
+    border-radius:8px;
+    padding:12px;
+    margin:12px 0;
+}
+
+.lap-bottom {
+    margin-top:20px;
+}
+
+.lap-actions,
+.lap-toolbar {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    margin:12px 0;
+}
+
+.lap-toolbar input {
+    flex:1;
+    min-width:200px;
+}
+
+.lap-scroll {
+    overflow-x:auto;
+}
+
+.lap-container table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+
+.lap-container th,
+.lap-container td {
+    padding:12px;
+    text-align:left;
+    border-bottom:1px solid #e5e7eb;
+    vertical-align:middle;
+}
+
+.lap-container th {
+    background:#f7f6f2;
+    white-space:nowrap;
+}
+
+.lap-container td small {
+    display:block;
+    margin:4px 0;
+}
+
+.lap-container .lap-empty {
+    padding:40px;
+    text-align:center;
+    color:#64748b;
+}
+
+.lap-red,
+.lap-orange,
+.lap-green,
+.lap-neutral {
+    display:inline-block;
+    border-radius:5px;
+    padding:5px 8px;
+    white-space:nowrap;
+    font-size:12px;
+    font-weight:600;
+}
+
+.lap-red {
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.lap-orange {
+    background:#ffedd5;
+    color:#9a3412;
+}
+
+.lap-green {
+    background:#dcfce7;
+    color:#166534;
+}
+
+.lap-neutral {
+    background:#f1f5f9;
+    color:#475569;
+}
+
+.lap-error,
+.lap-success,
+.lap-warning {
+    padding:14px;
+    margin:12px 0;
+    border-radius:6px;
+}
+
+.lap-error {
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.lap-success {
+    background:#dcfce7;
+    color:#166534;
+}
+
+.lap-warning {
+    background:#fff7ed;
+    color:#9a3412;
+}
+
+.lap-info {
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.lap-info span {
+    color:#64748b;
+    font-size:12px;
+}
+
+.lap-history {
+    border-left:3px solid #DEB435;
+    padding:12px 16px;
+    margin:12px 0;
+    background:#f8fafc;
+}
+
+.lap-history span {
+    display:block;
+    font-size:12px;
+    color:#64748b;
+    margin:6px 0;
+}
+
+.lap-history pre {
+    overflow:auto;
+    white-space:pre-wrap;
+    max-height:350px;
+}
+
+@media(max-width:900px) {
+    .lap-item {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:550px) {
+    .lap-container {
+        padding:12px;
+    }
+
+    .lap-item {
+        grid-template-columns:1fr;
+    }
+}

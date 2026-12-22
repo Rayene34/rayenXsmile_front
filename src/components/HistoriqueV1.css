@@ -1,0 +1,263 @@
+.m10-history {
+    color: #172033;
+    padding: 20px;
+    min-width: 0;
+}
+
+.m10-history * {
+    box-sizing: border-box;
+}
+
+.m10-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.m10-header h1,
+.m10-header h2 {
+    margin: 5px 0;
+}
+
+.m10-header p {
+    color: #64748b;
+    margin: 8px 0;
+}
+
+.m10-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #64748b;
+}
+
+.m10-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.m10-history button,
+.m10-history input,
+.m10-history select {
+    font: inherit;
+    border: 1px solid #d5dce5;
+    border-radius: 7px;
+    padding: 9px 12px;
+    background: white;
+    color: #172033;
+}
+
+.m10-history button {
+    cursor: pointer;
+}
+
+.m10-history button:hover:not(:disabled) {
+    border-color: #2563eb;
+}
+
+.m10-history button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.m10-history .m10-primary {
+    background: #1d4ed8;
+    color: white;
+    border-color: #1d4ed8;
+}
+
+.m10-kpis {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(135px,1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.m10-history .m10-kpi {
+    text-align: left;
+    padding: 15px;
+    min-height: 85px;
+}
+
+.m10-kpi span {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.m10-kpi strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 25px;
+}
+
+.m10-history .m10-selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.m10-filters {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(160px,1fr));
+    align-items: end;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.m10-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.m10-filters input,
+.m10-filters select {
+    width: 100%;
+    min-width: 0;
+    font-weight: 400;
+}
+
+.m10-toolbar,
+.m10-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+}
+
+.m10-toolbar label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.m10-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: white;
+}
+
+.m10-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.m10-table th,
+.m10-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.m10-table th {
+    background: #f1f5f9;
+    white-space: nowrap;
+}
+
+.m10-table tr:hover td {
+    background: #f8fafc;
+}
+
+.m10-source {
+    display: inline-block;
+    padding: 4px 8px;
+    background: #eaf0f8;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.m10-error {
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.m10-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.65);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.m10-modal {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    width: min(950px,100%);
+    max-height: 90vh;
+    overflow: auto;
+    box-shadow: 0 20px 60px #0003;
+}
+
+.m10-detail {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 10px;
+}
+
+.m10-detail dt {
+    font-weight: 600;
+    color: #64748b;
+}
+
+.m10-detail dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.m10-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.m10-comparison pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    max-height: 350px;
+    overflow: auto;
+}
+
+@media(max-width:700px) {
+    .m10-history {
+        padding: 10px;
+    }
+
+    .m10-comparison {
+        grid-template-columns: 1fr;
+    }
+
+    .m10-detail {
+        grid-template-columns: 1fr;
+    }
+}

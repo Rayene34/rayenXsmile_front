@@ -1,0 +1,147 @@
+.aff-container {
+  padding: 24px;
+}
+
+.aff-container h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.aff-subtitle {
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+.aff-kpis {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(180px, 1fr)
+  );
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.aff-kpi {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.aff-kpi span {
+  display: block;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.aff-kpi strong {
+  display: block;
+  font-size: 32px;
+  color: #171c25;
+  margin-top: 8px;
+}
+
+.aff-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.aff-form h3 {
+  margin: 0 0 12px;
+}
+
+.aff-form label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.aff-form input,
+.aff-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #171c25;
+  font-size: 14px;
+}
+
+.aff-camera {
+  background: #f7f6f2;
+  border-left: 4px solid #deb435;
+  padding: 16px;
+  border-radius: 6px;
+}
+
+.aff-camera p {
+  margin: 6px 0;
+}
+
+.aff-submit {
+  background: #7353c7;
+  color: white;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aff-submit:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.aff-error {
+  background: #fff1f2;
+  color: #b91c1c;
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.aff-success {
+  background: #f0fdf4;
+  color: #15803d;
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.aff-info {
+  background: #f8fafc;
+  color: #64748b;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* CONTRAT_INITIAL_MODULE2 */
+
+.aff-contrat{
+    border:1px solid #deb435;
+    border-radius:8px;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-width:0;
+}
+
+.aff-contrat legend{
+    font-weight:700;
+    padding:0 10px;
+}
+
+.aff-contrat textarea{
+    min-height:90px;
+    resize:vertical;
+}
+

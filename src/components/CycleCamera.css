@@ -1,0 +1,167 @@
+.cyc {
+    padding:20px;
+    color:#14181f;
+}
+
+.cyc-kpis {
+    display:grid;
+    grid-template-columns:repeat(
+        auto-fit,minmax(170px,1fr)
+    );
+    gap:14px;
+    margin:20px 0;
+}
+
+.cyc-kpis>div {
+    background:#fff;
+    border:1px solid #e4e4e7;
+    border-radius:9px;
+    padding:18px;
+}
+
+.cyc-kpis span {
+    display:block;
+    color:#6b7280;
+    font-size:13px;
+}
+
+.cyc-kpis strong {
+    display:block;
+    font-size:30px;
+    margin-top:10px;
+}
+
+.cyc-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:15px 0;
+}
+
+.cyc button {
+    background:#DEB435;
+    color:#14181f;
+    border:0;
+    border-radius:6px;
+    padding:10px 14px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.cyc button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.cyc .cyc-secondary {
+    background:#e4e4e7;
+}
+
+.cyc-panel {
+    background:#fff;
+    border:1px solid #e4e4e7;
+    border-radius:9px;
+    padding:20px;
+    margin:20px 0;
+}
+
+.cyc label {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    margin:12px 0;
+    font-size:13px;
+    font-weight:600;
+}
+
+.cyc input:not([type=checkbox]),
+.cyc select,
+.cyc textarea {
+    width:100%;
+    box-sizing:border-box;
+    background:#fff;
+    border:1px solid #d1d5db;
+    border-radius:6px;
+    padding:10px;
+    color:#14181f;
+}
+
+.cyc textarea {
+    min-height:80px;
+    resize:vertical;
+}
+
+.cyc .cyc-check {
+    flex-direction:row;
+    align-items:center;
+    padding:12px;
+    background:#f7f6f2;
+    border-radius:6px;
+}
+
+.cyc-grid {
+    display:grid;
+    grid-template-columns:repeat(
+        auto-fit,minmax(220px,1fr)
+    );
+    gap:10px 18px;
+}
+
+.cyc-scroll {
+    overflow-x:auto;
+}
+
+.cyc table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+
+.cyc th,.cyc td {
+    padding:12px;
+    border-bottom:1px solid #e4e4e7;
+    text-align:left;
+}
+
+.cyc th {
+    background:#f7f6f2;
+}
+
+.cyc-search {
+    margin:15px 0;
+}
+
+.cyc-error,
+.cyc-success,
+.cyc-warning {
+    padding:12px;
+    border-radius:6px;
+    margin:12px 0;
+}
+
+.cyc-error {
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.cyc-success {
+    background:#dcfce7;
+    color:#166534;
+}
+
+.cyc-warning {
+    background:#fff7ed;
+    color:#9a3412;
+}
+
+.cyc-history {
+    border-left:3px solid #DEB435;
+    background:#f7f6f2;
+    padding:12px;
+    margin:12px 0;
+}
+
+.cyc-history pre {
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}

@@ -1,0 +1,58 @@
+.pm-filtres {
+    padding: 16px;
+    margin: 12px 0;
+    border: 1px solid #dcdfe4;
+    border-radius: 10px;
+}
+
+.pm-filtres-titre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 12px;
+}
+
+.pm-filtres-titre span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pm-filtres-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(150px,1fr));
+    gap: 12px;
+}
+
+.pm-filtres-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.pm-filtres-grid select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dcdfe4;
+    border-radius: 6px;
+    font: inherit;
+    background: transparent;
+    color: inherit;
+}
+
+.pm-filtres-grid option {
+    color: #171c25;
+    background: white;
+}
+
+.pm-reset {
+    margin-top: 12px;
+    padding: 8px 14px;
+    border: 1px solid #deB435;
+    background: transparent;
+    color: inherit;
+    border-radius: 6px;
+    cursor: pointer;
+}

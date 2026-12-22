@@ -1,0 +1,96 @@
+.pca-container {
+  padding: 18px;
+}
+
+.pca-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.pca-header h3 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.pca-header p {
+  margin: 6px 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.pca-linked,
+.pca-legacy {
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pca-linked {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.pca-legacy {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.pca-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.pca-field {
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #171c25;
+}
+
+.pca-field span {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 7px;
+}
+
+.pca-field strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.pca-assignment {
+  background: #f7f6f2;
+  border-left: 4px solid #deb435;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  color: #171c25;
+}
+
+.pca-assignment p {
+  margin: 6px 0;
+}
+
+.pca-photo {
+  margin-top: 20px;
+}
+
+.pca-photo img {
+  max-width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.pca-error {
+  color: #b91c1c;
+}

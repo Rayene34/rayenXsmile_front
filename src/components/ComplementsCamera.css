@@ -1,0 +1,51 @@
+.cc-section {
+    padding:18px;
+    margin:16px 0;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    background:#fff;
+    color:#171c25;
+}
+
+.cc-section h4 {
+    margin:20px 0 10px;
+}
+
+.cc-scroll {
+    overflow-x:auto;
+}
+
+.cc-table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+
+.cc-table th,.cc-table td {
+    padding:10px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:left;
+}
+
+.cc-table th {
+    background:#f7f6f2;
+}
+
+.cc-history {
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+.cc-error {
+    color:#b91c1c;
+}
+
+.cc-section details {
+    margin-top:20px;
+}
+
+@media print {
+    .cc-section {
+        display:none !important;
+    }
+}

@@ -1,0 +1,262 @@
+.m3-dashboard {
+    --gold:#deb435;
+    --dark:#171c25;
+    --muted:#667085;
+    --border:#e4e7ec;
+    color:var(--dark);
+    padding:20px;
+    background:#f7f6f2;
+    border-radius:12px;
+}
+
+.m3-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:24px;
+    flex-wrap:wrap;
+}
+
+.m3-header h2 {
+    margin:0;
+    font-size:26px;
+}
+
+.m3-header p {
+    margin:6px 0;
+    color:var(--muted);
+}
+
+.m3-header small,
+.m3-note {
+    color:var(--muted);
+    font-size:13px;
+}
+
+.m3-grid {
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(185px,1fr));
+    gap:14px;
+    margin:14px 0 24px;
+}
+
+.m3-kpi {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:9px;
+    background:white;
+    padding:18px;
+    border:1px solid var(--border);
+    border-top:4px solid var(--gold);
+    border-radius:10px;
+    min-width:0;
+    box-shadow:0 2px 6px #00000005;
+}
+
+.m3-kpi span {
+    font-size:13px;
+    color:var(--muted);
+}
+
+.m3-kpi strong {
+    font-size:25px;
+    overflow-wrap:anywhere;
+}
+
+.m3-kpi small {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.m3-kpi.m3-warning {
+    border-top-color:#c67c15;
+}
+
+.m3-panels {
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(min(100%,320px),1fr));
+    gap:16px;
+    margin:20px 0;
+}
+
+.m3-panel {
+    padding:20px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:white;
+    min-width:0;
+    margin-bottom:16px;
+}
+
+.m3-panel h3 {
+    font-size:16px;
+    margin:0 0 20px;
+}
+
+.m3-percent {
+    font-size:36px;
+    font-weight:750;
+    color:#16734c;
+}
+
+.m3-progress,
+.m3-track {
+    background:#eee;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+.m3-progress {
+    height:16px;
+    margin:16px 0;
+}
+
+.m3-progress>div {
+    height:100%;
+    background:#29966c;
+}
+
+.m3-bar-row {
+    display:grid;
+    grid-template-columns:
+        minmax(100px,1.3fr) minmax(50px,1fr) 35px;
+    gap:10px;
+    align-items:center;
+    margin:12px 0;
+    font-size:12px;
+}
+
+.m3-bar-row span {
+    overflow-wrap:anywhere;
+}
+
+.m3-bar-row b {
+    text-align:right;
+}
+
+.m3-track {
+    height:13px;
+}
+
+.m3-track>div {
+    height:100%;
+    background:var(--gold);
+    border-radius:8px;
+}
+
+.m3-alert {
+    display:flex;
+    gap:10px;
+    align-items:center;
+    border-bottom:1px solid #eee;
+    padding:11px 0;
+    font-size:13px;
+}
+
+.m3-alert span {
+    flex:1;
+    overflow-wrap:anywhere;
+}
+
+.m3-alert-number {
+    color:#a85c0a;
+}
+
+.m3-ok {
+    color:#16734c;
+}
+
+.m3-link,
+.m3-refresh {
+    cursor:pointer;
+    border:1px solid #c9a02c;
+    border-radius:6px;
+    background:#fff;
+    color:var(--dark);
+    padding:7px 12px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.m3-refresh {
+    background:var(--gold);
+    padding:10px 18px;
+}
+
+.m3-refresh:disabled {
+    opacity:.6;
+    cursor:wait;
+}
+
+.m3-link:hover {
+    background:#fff7d9;
+}
+
+.m3-link:focus-visible,
+.m3-refresh:focus-visible {
+    outline:2px solid #171c25;
+    outline-offset:3px;
+}
+
+.m3-table-scroll {
+    overflow-x:auto;
+}
+
+.m3-table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+}
+
+.m3-table th {
+    background:var(--dark);
+    color:white;
+    text-align:left;
+}
+
+.m3-table th,
+.m3-table td {
+    padding:12px;
+    border-bottom:1px solid #eee;
+    vertical-align:top;
+    overflow-wrap:anywhere;
+}
+
+.m3-table td:last-child {
+    min-width:200px;
+    max-width:450px;
+}
+
+.m3-error {
+    color:#a32222;
+    background:#fff1f1;
+    padding:12px;
+    border:1px solid #e8b3b3;
+    border-radius:6px;
+}
+
+@media(max-width:600px){
+    .m3-dashboard {
+        padding:10px;
+    }
+
+    .m3-grid {
+        grid-template-columns:
+            repeat(auto-fit,minmax(140px,1fr));
+    }
+
+    .m3-kpi strong {
+        font-size:20px;
+    }
+}
+
+/* REPARTITIONS_MODULE3 */
+.m3-cabinets-scroll {
+    max-height:420px;
+    overflow-y:auto;
+    padding-right:8px;
+}
