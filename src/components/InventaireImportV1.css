@@ -1,0 +1,60 @@
+.import-v1 {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 24px;
+    background: #fff;
+    color: #172033;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+}
+
+.import-v1 form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.import-v1 button,
+.module11-navigation button {
+    background: #174e87;
+    color: white;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.import-v1 button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.import-v1-warning {
+    padding: 12px;
+    background: #fff6db;
+    border: 1px solid #ead18b;
+    border-radius: 6px;
+}
+
+.import-v1-error {
+    color: #a12020;
+    padding: 12px;
+    background: #fff0f0;
+}
+
+.import-v1-result pre {
+    max-height: 500px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 15px;
+    background: #f3f6fa;
+}
+
+.module11-navigation {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    background: #edf2f7;
+}
