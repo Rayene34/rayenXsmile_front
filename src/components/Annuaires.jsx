@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 
 const TYPES = { cabinet: 'Cabinets', technicien: 'Techniciens', fournisseur: 'Fournisseurs' };
+const CHAMPS = ['nom', 'contact', 'telephone', 'email', 'adresse', 'site_web', 'remarque'];
 
 export default function Annuaires() {
   const [type, setType] = useState('cabinet');
   const [lignes, setLignes] = useState(null);
   const [erreur, setErreur] = useState('');
+  const [fiche, setFiche] = useState({});
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     let actif = true;
@@ -16,7 +19,25 @@ export default function Annuaires() {
       .then((d) => actif && setLignes(d))
       .catch((e) => actif && setErreur(e.message));
     return () => { actif = false; };
-  }, [type]);
+  }, [type, version]);
+
+  async function enregistrer() {
+    setErreur('');
+    const body = Object.fromEntries(CHAMPS.map((c) => [c, fiche[c] ?? '']));
+    try {
+      const r = await fetch(`/api/annuaires/fournisseur${fiche.id ? `/${fiche.id}` : ''}`, {
+        method: fiche.id ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const json = await r.json();
+      if (!r.ok) throw new Error(json.error || `Erreur ${r.status}`);
+      setFiche({});
+      setVersion((n) => n + 1);
+    } catch (e) {
+      setErreur(e.message);
+    }
+  }
 
   const colonnes = lignes?.length ? Object.keys(lignes[0]).filter((c) => c !== 'id') : [];
 
@@ -24,16 +45,32 @@ export default function Annuaires() {
     <div>
       <h2>Annuaires</h2>
       {Object.entries(TYPES).map(([cle, titre]) => (
-        <button key={cle} disabled={cle === type} onClick={() => setType(cle)}>{titre}</button>
+        <button key={cle} disabled={cle === type} onClick={() => { setType(cle); setFiche({}); }}>{titre}</button>
       ))}
-      {erreur ? <p role="alert">{erreur}</p>
-        : !lignes ? <p>Chargement…</p>
+      {erreur && <p role="alert" style={{ color: '#EF4444' }}>{erreur}</p>}
+      {type === 'fournisseur' && (
+        <div>
+          <h3>{fiche.id ? 'Modifier la fiche' : 'Nouveau fournisseur'}</h3>
+          {CHAMPS.map((c) => (
+            <input key={c} placeholder={c} aria-label={c} value={fiche[c] ?? ''}
+              onChange={(e) => setFiche({ ...fiche, [c]: e.target.value })} />
+          ))}
+          <button onClick={enregistrer}>{fiche.id ? 'Enregistrer' : 'Ajouter'}</button>
+          {fiche.id && <button onClick={() => setFiche({})}>Annuler</button>}
+        </div>
+      )}
+      {!lignes ? <p>{erreur ? '' : 'Chargement…'}</p>
         : lignes.length === 0 ? <p>Aucune fiche.</p>
         : (
           <table>
             <thead><tr>{colonnes.map((c) => <th key={c}>{c}</th>)}</tr></thead>
             <tbody>
-              {lignes.map((l) => <tr key={l.id}>{colonnes.map((c) => <td key={c}>{l[c] ?? ''}</td>)}</tr>)}
+              {lignes.map((l) => (
+                <tr key={l.id}>
+                  {colonnes.map((c) => <td key={c}>{l[c] ?? ''}</td>)}
+                  {type === 'fournisseur' && <td><button onClick={() => setFiche(l)}>Modifier</button></td>}
+                </tr>
+              ))}
             </tbody>
           </table>
         )}
