@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 
-const TYPES = { cabinet: 'Cabinets', technicien: 'Techniciens', fournisseur: 'Fournisseurs' };
+const TYPES = { cabinet: 'Cabinets', technicien: 'Techniciens', fournisseur: 'Fournisseurs', commercial: 'Commerciaux' };
 const CHAMPS = {
+  commercial: ['nom', 'telephone', 'email', 'zone_geographique', 'objectif_trimestre'],
   cabinet: ['nom', 'nom_docteur', 'prenom_docteur', 'adresse', 'code_postal', 'ville', 'region', 'telephone', 'email', 'siret', 'remarque'],
   technicien: ['nom', 'prenom', 'specialite', 'telephone', 'email'],
   fournisseur: ['nom', 'contact', 'telephone', 'email', 'adresse', 'site_web', 'remarque'],
@@ -27,7 +28,7 @@ export default function Annuaires() {
 
   async function enregistrer() {
     setErreur('');
-    const body = Object.fromEntries(CHAMPS[type].map((c) => [c, fiche[c] ?? '']));
+    const body = Object.fromEntries(CHAMPS[type].map((c) => [c, String(fiche[c] ?? '')]));
     try {
       const r = await fetch(`/api/annuaires/${type}${fiche.id ? `/${fiche.id}` : ''}`, {
         method: fiche.id ? 'PUT' : 'POST',
