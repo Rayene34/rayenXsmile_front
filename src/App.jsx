@@ -30,6 +30,7 @@ import Logo from './components/Logo.jsx';
 import MaterielTable from './components/MaterielTable.jsx';
 import MaterielModal from './components/MaterielModal.jsx';
 import Historique from './components/Historique.jsx';
+import Referentiels from './components/Referentiels.jsx';
 import FicheTechnique from './components/FicheTechnique.jsx';
 import Dashboard from './components/Dashboard.jsx';
 // ANALYTICS_MODULE4_V1
@@ -60,6 +61,7 @@ const TABS = [
     { id: 'pieces', label: 'Pieces de rechange' },
   { id: 'indisponibles', label: 'Matériel non disponible' },
   { id: 'historique', label: 'Historique' },
+  { id: 'referentiels', label: 'Référentiels' },
   { id: 'controle', label: 'Contrôle du parc' },
         { id:'controle_pc', label:'Controle technique PC' },
     
@@ -285,13 +287,13 @@ export default function App() {
         <nav className="tabs">
           {TABS.map((t) => (
             <button key={t.id} className={`tab ${tab === t.id ? 'active' : ''}`} onClick={() => setTab(t.id)}>
-              {t.label}{!['dashboard', 'controle', 'affectations', 'restitutions', 'accessoires', 'consommables', 'pieces', 'controle_pc', 'attente_praticiens', 'analytics', 'contrats', 'ged', 'leasing', 'suivi_ca', 'sav'].includes(t.id) ? ` · ${counts[t.id]}` : ''}
+              {t.label}{!['dashboard', 'controle', 'affectations', 'restitutions', 'accessoires', 'consommables', 'pieces', 'controle_pc', 'attente_praticiens', 'analytics', 'contrats', 'ged', 'leasing', 'suivi_ca', 'sav', 'referentiels'].includes(t.id) ? ` · ${counts[t.id]}` : ''}
             </button>
           ))}
         </nav>
 
         <section className="card">
-          {!['deploye','historique','dashboard','controle','affectations','restitutions','accessoires','consommables','pieces','controle_pc','attente_praticiens', 'analytics', 'contrats', 'ged', 'leasing', 'suivi_ca'].includes(tab) && (
+          {!['deploye','historique','dashboard','controle','affectations','restitutions','accessoires','consommables','pieces','controle_pc','attente_praticiens', 'analytics', 'contrats', 'ged', 'leasing', 'suivi_ca', 'referentiels'].includes(tab) && (
             <div className="searchbar">
               <input type="search" placeholder="Rechercher un cabinet, un modèle ou un numéro de série"
                 value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -330,6 +332,7 @@ export default function App() {
           />
         : tab === 'sav' ? <Sav />
         : tab === 'suivi_ca' ? <SuiviCa />
+        : tab === 'referentiels' ? <Referentiels />
         : tab === 'leasing' ? <Leasing />
         : tab === 'ged' ? <Ged />
         : tab === 'contrats' ? <Contrats />

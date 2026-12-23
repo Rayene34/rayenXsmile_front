@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api.js';
+import ListeMarques from './ListeMarques.jsx';
 
 const EMPTY = {
   categorie: 'deploye', marque: '', cabinet: '', cameraModele: '', cameraSn: '',
@@ -215,7 +216,9 @@ export default function MaterielModal({ materiel, references, stockPcs, onSave, 
               <option value="stock_pc">Stock PC et iPad</option>
             </select>
           </label>
+          <ListeMarques />
           {field('Matériel / contrat','marque',{
+            list:'liste-marques',
             required:isNew && form.categorie==='stock_camera',
             maxLength:80
         })}
