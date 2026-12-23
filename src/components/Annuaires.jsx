@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 
 const TYPES = { cabinet: 'Cabinets', technicien: 'Techniciens', fournisseur: 'Fournisseurs' };
-const CHAMPS = ['nom', 'contact', 'telephone', 'email', 'adresse', 'site_web', 'remarque'];
+const CHAMPS = {
+  cabinet: ['nom', 'nom_docteur', 'prenom_docteur', 'adresse', 'code_postal', 'ville', 'region', 'telephone', 'email', 'siret', 'remarque'],
+  technicien: ['nom', 'prenom', 'specialite', 'telephone', 'email'],
+  fournisseur: ['nom', 'contact', 'telephone', 'email', 'adresse', 'site_web', 'remarque'],
+};
 
 export default function Annuaires() {
   const [type, setType] = useState('cabinet');
@@ -23,9 +27,9 @@ export default function Annuaires() {
 
   async function enregistrer() {
     setErreur('');
-    const body = Object.fromEntries(CHAMPS.map((c) => [c, fiche[c] ?? '']));
+    const body = Object.fromEntries(CHAMPS[type].map((c) => [c, fiche[c] ?? '']));
     try {
-      const r = await fetch(`/api/annuaires/fournisseur${fiche.id ? `/${fiche.id}` : ''}`, {
+      const r = await fetch(`/api/annuaires/${type}${fiche.id ? `/${fiche.id}` : ''}`, {
         method: fiche.id ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
@@ -48,10 +52,10 @@ export default function Annuaires() {
         <button key={cle} disabled={cle === type} onClick={() => { setType(cle); setFiche({}); }}>{titre}</button>
       ))}
       {erreur && <p role="alert" style={{ color: '#EF4444' }}>{erreur}</p>}
-      {type === 'fournisseur' && (
+      {(
         <div>
-          <h3>{fiche.id ? 'Modifier la fiche' : 'Nouveau fournisseur'}</h3>
-          {CHAMPS.map((c) => (
+          <h3>{fiche.id ? 'Modifier la fiche' : 'Nouvelle fiche'}</h3>
+          {CHAMPS[type].map((c) => (
             <input key={c} placeholder={c} aria-label={c} value={fiche[c] ?? ''}
               onChange={(e) => setFiche({ ...fiche, [c]: e.target.value })} />
           ))}
@@ -68,7 +72,7 @@ export default function Annuaires() {
               {lignes.map((l) => (
                 <tr key={l.id}>
                   {colonnes.map((c) => <td key={c}>{l[c] ?? ''}</td>)}
-                  {type === 'fournisseur' && <td><button onClick={() => setFiche(l)}>Modifier</button></td>}
+                  <td><button onClick={() => setFiche(l)}>Modifier</button></td>
                 </tr>
               ))}
             </tbody>
