@@ -50,6 +50,27 @@ export default function Annuaires() {
     }
   }
 
+  const [admin, setAdmin] = useState(false);
+  useEffect(() => {
+    fetch('/api/me').then((r) => (r.ok ? r.json() : null))
+      .then((u) => setAdmin(!!u?.roles?.includes('ROLE_ADMIN')))
+      .catch(() => {});
+  }, []);
+
+  async function supprimer(l) {
+    if (!window.confirm(`Supprimer définitivement « ${l.nom} » ?`)) return;
+    setErreur('');
+    try {
+      const r = await fetch(`/api/annuaires/${type}/${l.id}`, { method: 'DELETE' });
+      const json = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(json.error || `Erreur ${r.status}`);
+      setFiche({});
+      setVersion((n) => n + 1);
+    } catch (e) {
+      window.alert(e.message);
+    }
+  }
+
   const colonnes = lignes?.length ? Object.keys(lignes[0]).filter((c) => c !== 'id') : [];
 
   return (
@@ -79,7 +100,8 @@ export default function Annuaires() {
               {lignes.map((l) => (
                 <tr key={l.id}>
                   {colonnes.map((c) => <td key={c}>{l[c] ?? ''}</td>)}
-                  <td><button onClick={() => setFiche(l)}>Modifier</button></td>
+                  <td><button onClick={() => setFiche(l)}>Modifier</button>
+                    {admin && <button style={{ color: '#b91c1c', marginLeft: 6 }} onClick={() => supprimer(l)}>Supprimer</button>}</td>
                 </tr>
               ))}
             </tbody>
