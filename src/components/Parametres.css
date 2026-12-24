@@ -1,0 +1,33 @@
+.param { display: grid; gap: 18px; color: #111827; min-width: 0; }
+.param h2 { margin: 0; font-size: 26px; }
+.param h3 { margin: 0 0 12px; font-size: 16px; }
+.param section, .param > div, .param > form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 20px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; }
+.param h3, .param section > ul, .param section > p, .param > div > p, .param fieldset { flex-basis: 100%; }
+.param input:not([type=checkbox]), .param select { flex: 1 1 200px; height: 40px; box-sizing: border-box;
+  padding: 0 12px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; font: inherit; }
+.param input:focus, .param select:focus { outline: 2px solid #dfb434; border-color: transparent; }
+.param button { height: 36px; padding: 0 16px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff;
+  color: #111827; font: inherit; font-weight: 600; cursor: pointer; }
+.param button:hover:not(:disabled) { border-color: #dfb434; background: #fdf8e7; }
+.param button:disabled { opacity: .4; cursor: default; }
+.param > button { justify-self: start; min-width: 160px; }
+.param > button:disabled { opacity: 1; background: #111a2e; border-color: #111a2e; color: #fff; }
+.param ul { margin: 0; padding: 0; list-style: none; }
+.param li { display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 1px solid #f1f5f9; }
+.param li button:first-of-type { margin-left: auto; }
+.param table { display: block; overflow-x: auto; border-collapse: collapse; background: #fff;
+  border: 1px solid #e5e7eb; border-radius: 14px; }
+.param th, .param td { padding: 10px 16px; border-bottom: 1px solid #f1f5f9; text-align: left; white-space: nowrap; }
+.param th { background: #f8fafc; font-size: 12px; text-transform: uppercase; color: #64748b; }
+.param fieldset { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; }
+.param label { padding: 4px 0; }
+
+/* onglets en ligne */
+.param { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 14px 10px; padding: 24px; }
+.param > * { flex: 0 0 100%; min-width: 0; margin: 0; box-sizing: border-box; }
+.param > button { flex: 0 0 auto; min-width: 150px; }
+.param > table { max-width: 100%; }
+.param th, .param td { padding: 10px; white-space: normal; overflow-wrap: anywhere; }
+.param th { overflow-wrap: normal; }
+.param td:last-child { position: sticky; right: 0; background: #fff; }

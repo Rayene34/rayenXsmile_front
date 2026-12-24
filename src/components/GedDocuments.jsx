@@ -58,6 +58,23 @@ export default function GedDocuments(){
     const [detail,setDetail]=useState(null);
     const [page,setPage]=useState(1);
     const [searchTarget,setSearchTarget]=useState('');
+    const [admin,setAdmin]=useState(false);
+    useEffect(()=>{
+        fetch('/api/me').then(r=>r.ok?r.json():null)
+            .then(u=>setAdmin(!!u?.roles?.includes('ROLE_ADMIN')))
+            .catch(()=>{});
+    },[]);
+    async function supprimerDoc(doc){
+        if(!window.confirm('Supprimer définitivement « '+doc.titre+' » ?')) return;
+        try{
+            const r=await fetch('/api/ged/documents/'+doc.id,{method:'DELETE'});
+            if(!r.ok){
+                const j=await r.json().catch(()=>({}));
+                throw new Error(j.error||'Suppression impossible');
+            }
+            setRevision(v=>v+1);
+        }catch(e){ window.alert(e.message); }
+    }
 
     useEffect(()=>{
 
@@ -444,6 +461,7 @@ export default function GedDocuments(){
                                                 }>
                                                     Télécharger
                                                 </a>
+{admin && <button type="button" style={{color:'#b91c1c',marginLeft:6}} onClick={()=>supprimerDoc(r)}>Supprimer</button>}
                                             </td>
 
                                         </tr>

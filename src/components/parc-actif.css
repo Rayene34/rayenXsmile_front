@@ -199,3 +199,37 @@
     background:#c9a02c !important;
 }
 
+
+/* mise en page v2 */
+.pa-module { padding: 24px; min-width: 0; }
+.pa-module .pa-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.pa-module .pa-filtres { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+.pa-module .pa-filtres input, .pa-module .pa-filtres select { width: 100%; min-width: 0; box-sizing: border-box; height: 42px; }
+.pa-module .pa-table-wrap { overflow-x: auto; }
+.pa-module .pa-table { width: 100%; font-size: 13px; }
+.pa-module .pa-table th, .pa-module .pa-table td { padding: 10px 8px; white-space: normal; vertical-align: middle; }
+.pa-module .pa-table td { overflow-wrap: anywhere; }
+.pa-module .pa-table th { font-size: 11px; }
+.pa-module .pa-row-actions { display: grid; grid-template-columns: repeat(3, minmax(78px, 1fr)); gap: 6px; min-width: 250px; }
+.pa-module .pa-row-actions button { width: 100%; margin: 0; padding: 6px 4px; font-size: 12px; white-space: nowrap; }
+
+/* grand cadre */
+body .page:has(.pa-module) { width: 100%; max-width: none; box-sizing: border-box; padding: 12px 6px; }
+body .page .pa-module { padding: 14px; width: 100%; box-sizing: border-box; }
+
+/* colonne actions large */
+.pa-module .pa-table th:last-child, .pa-module .pa-table td:last-child { width: 420px; min-width: 420px; }
+.pa-module .pa-row-actions { grid-template-columns: repeat(3, 1fr); min-width: 390px; }
+.pa-module .pa-row-actions button { font-size: 13px; padding: 8px 6px; }
+
+/* menu voir plus */
+.pa-module .pa-table th:last-child, .pa-module .pa-table td:last-child { width: 270px; min-width: 270px; }
+.pa-module .pa-row-actions { grid-template-columns: 1fr 1fr; min-width: 250px; }
+.pa-module .pa-row-actions button:last-child { grid-column: auto; }
+.pa-module .pa-row-actions:not(:has(.pa-plus input:checked)) button:nth-of-type(n+3):nth-of-type(-n+7),
+.pa-module .pa-row-actions:not(:has(.pa-plus input:checked)) button:nth-of-type(n+9):nth-of-type(-n+10) { display: none; }
+.pa-module .pa-plus { order: 10; grid-column: 1 / -1; position: relative; text-align: center; padding: 6px; cursor: pointer; font-size: 13px; font-weight: 600; color: #64748b; }
+.pa-module .pa-plus input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pa-module .pa-plus::after { content: 'Voir plus ▾'; }
+.pa-module .pa-plus:has(input:checked)::after { content: 'Voir moins ▴'; }
+.pa-module .pa-plus:focus-within { outline: 2px solid #dfb434; border-radius: 8px; }

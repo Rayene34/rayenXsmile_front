@@ -1,0 +1,26 @@
+.comptes { display: grid; gap: 20px; padding: 28px; color: #111827; }
+.comptes h2, .comptes h3, .comptes p { margin: 0; }
+.comptes .aide { color: #64748b; font-size: 14px; }
+.comptes .bloc { display: grid; gap: 14px; padding: 20px; border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; }
+.comptes form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.comptes input[type=email], .comptes input[type=password], .comptes select { height: 42px; box-sizing: border-box; width: 100%;
+  padding: 0 12px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; font: inherit; }
+.comptes button { height: 40px; padding: 0 18px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff;
+  font: inherit; font-weight: 600; cursor: pointer; }
+.comptes button:hover { border-color: #dfb434; background: #fdf8e7; }
+.comptes form button { background: #111a2e; border-color: #111a2e; color: #fff; }
+.comptes form button:hover { background: #1e293b; }
+.comptes table { width: 100%; border-collapse: collapse; }
+.comptes th, .comptes td { padding: 12px 8px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+.comptes th { font-size: 12px; text-transform: uppercase; color: #64748b; }
+.comptes td:last-child, .comptes th:last-child { text-align: right; }
+.comptes .badge { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
+  background: #f1f5f9; color: #475569; }
+.comptes .badge.admin { background: #fdf0c4; color: #7c5a00; }
+.comptes .badge.ok { background: #dcfce7; color: #166534; }
+.comptes .badge.non { background: #fee2e2; color: #991b1b; }
+.comptes .puces { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.comptes .puce { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #e5e7eb;
+  border-radius: 10px; font-size: 14px; cursor: pointer; }
+.comptes .puce.on { border-color: #dfb434; background: #fdf8e7; font-weight: 600; }
+.comptes .puce input { accent-color: #111a2e; }

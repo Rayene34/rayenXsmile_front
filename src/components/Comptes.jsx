@@ -1,3 +1,4 @@
+import './Comptes.css';
 import { useEffect, useState } from 'react';
 import Droits from './Droits.jsx';
 
@@ -48,30 +49,40 @@ export default function Comptes() {
   const saisir = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   return (
-    <div>
-      <h2>Comptes</h2>
+    <div className="comptes">
+      <div>
+        <h2>Comptes</h2>
+        <p className="aide">Créer un accès et choisir ce que chacun peut modifier.</p>
+      </div>
       {erreur && <p role="alert" style={{ color: '#EF4444' }}>{erreur}</p>}
-      <form onSubmit={creer}>
-        <input type="email" placeholder="E-mail" required value={form.email} onChange={saisir('email')} />
-        <input type="password" placeholder="Mot de passe (12 min.)" autoComplete="new-password" minLength={12} required
-          value={form.password} onChange={saisir('password')} />
-        <select value={form.role} onChange={saisir('role')}>
-          <option value="utilisateur">Utilisateur</option>
-          <option value="admin">Administrateur</option>
-        </select>
-        <button>Créer</button>
-      </form>
-      <table>
-        <tbody>
-          {comptes.map((c) => (
-            <tr key={c.id}>
-              <td>{c.email}</td>
-              <td>{c.role}</td>
-              <td><button onClick={() => basculer(c)}>{Number(c.actif) ? 'Désactiver' : 'Activer'}</button></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="bloc">
+        <h3>Nouveau compte</h3>
+        <form onSubmit={creer}>
+          <input type="email" placeholder="E-mail" required value={form.email} onChange={saisir('email')} />
+          <input type="password" placeholder="Mot de passe (12 min.)" autoComplete="new-password" minLength={12} required
+            value={form.password} onChange={saisir('password')} />
+          <select value={form.role} onChange={saisir('role')}>
+            <option value="utilisateur">Utilisateur</option>
+            <option value="admin">Administrateur</option>
+          </select>
+          <button>Créer le compte</button>
+        </form>
+      </div>
+      <div className="bloc">
+        <table>
+          <thead><tr><th>E-mail</th><th>Rôle</th><th>État</th><th>Action</th></tr></thead>
+          <tbody>
+            {comptes.map((c) => (
+              <tr key={c.id}>
+                <td>{c.email}</td>
+                <td><span className={c.role === 'admin' ? 'badge admin' : 'badge'}>{c.role}</span></td>
+                <td><span className={Number(c.actif) ? 'badge ok' : 'badge non'}>{Number(c.actif) ? 'Actif' : 'Désactivé'}</span></td>
+                <td><button onClick={() => basculer(c)}>{Number(c.actif) ? 'Désactiver' : 'Activer'}</button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <Droits key={comptes.length} />
     </div>
   );

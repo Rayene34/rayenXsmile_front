@@ -1,6 +1,12 @@
+import './Parametres.css';
 import { useEffect, useState } from 'react';
 
 const TYPES = { cabinet: 'Cabinets', technicien: 'Techniciens', fournisseur: 'Fournisseurs', commercial: 'Commerciaux' };
+const LIBELLES = { nom: 'Nom', nom_docteur: 'Nom du docteur', prenom_docteur: 'Prénom du docteur',
+  prenom: 'Prénom', contact: 'Contact', specialite: 'Spécialité', adresse: 'Adresse', code_postal: 'Code postal',
+  ville: 'Ville', region: 'Région', telephone: 'Téléphone', email: 'E-mail', siret: 'SIRET', site_web: 'Site web',
+  remarque: 'Remarque', zone_geographique: 'Zone', objectif_trimestre: 'Objectif trimestriel' };
+
 const CHAMPS = {
   commercial: ['nom', 'telephone', 'email', 'zone_geographique', 'objectif_trimestre'],
   cabinet: ['nom', 'nom_docteur', 'prenom_docteur', 'adresse', 'code_postal', 'ville', 'region', 'telephone', 'email', 'siret', 'remarque'],
@@ -47,7 +53,7 @@ export default function Annuaires() {
   const colonnes = lignes?.length ? Object.keys(lignes[0]).filter((c) => c !== 'id') : [];
 
   return (
-    <div>
+    <div className="param">
       <h2>Annuaires</h2>
       {Object.entries(TYPES).map(([cle, titre]) => (
         <button key={cle} disabled={cle === type} onClick={() => { setType(cle); setFiche({}); }}>{titre}</button>
@@ -57,7 +63,7 @@ export default function Annuaires() {
         <div>
           <h3>{fiche.id ? 'Modifier la fiche' : 'Nouvelle fiche'}</h3>
           {CHAMPS[type].map((c) => (
-            <input key={c} placeholder={c} aria-label={c} value={fiche[c] ?? ''}
+            <input key={c} placeholder={LIBELLES[c] || c} aria-label={LIBELLES[c] || c} value={fiche[c] ?? ''}
               onChange={(e) => setFiche({ ...fiche, [c]: e.target.value })} />
           ))}
           <button onClick={enregistrer}>{fiche.id ? 'Enregistrer' : 'Ajouter'}</button>
@@ -68,7 +74,7 @@ export default function Annuaires() {
         : lignes.length === 0 ? <p>Aucune fiche.</p>
         : (
           <table>
-            <thead><tr>{colonnes.map((c) => <th key={c}>{c}</th>)}</tr></thead>
+            <thead><tr>{colonnes.map((c) => <th key={c}>{LIBELLES[c] || c}</th>)}</tr></thead>
             <tbody>
               {lignes.map((l) => (
                 <tr key={l.id}>

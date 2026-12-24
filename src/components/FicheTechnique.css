@@ -171,3 +171,12 @@
   border-radius: 8px;
   margin-top: 10px;
 }
+
+/* fiche allegee */
+.ft-content .ft-gallery, .ft-content .ga-tabs { display: none; }
+.ft-content:not(:has(.ft-plus input:checked)) .ft-movement ~ .ft-movement ~ .ft-movement,
+.ft-content:not(:has(.ft-plus input:checked)) h3 + article + article ~ article { display: none; }
+.ft-content .ft-plus { display: block; position: relative; text-align: center; padding: 10px; font-weight: 600; cursor: pointer; }
+.ft-content .ft-plus input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ft-content .ft-plus::after { content: 'Voir plus ▾'; }
+.ft-content .ft-plus:has(input:checked)::after { content: 'Voir moins ▴'; }

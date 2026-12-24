@@ -1,0 +1,15 @@
+/* effets au survol */
+html body button, html body tbody tr, html body [class*="kpis"] > *, html body [class*="cards"] > * {
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, filter .18s ease; }
+html body button:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,.16); filter: brightness(1.04); }
+html body .menu-lateral button:hover { transform: translateX(5px); box-shadow: none; background: #1e293b; }
+html body tbody tr:hover > td { background: #fbf5e6; }
+html body [class*="kpis"] > *:hover, html body [class*="cards"] > *:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(201,163,95,.28); }
+@media (prefers-reduced-motion: reduce) { html body * { transition: none !important; } }
+
+/* survol des listes */
+html body .menu-lateral summary { border-radius: 8px; transition: transform .18s ease, background-color .18s ease, color .18s ease; }
+html body .menu-lateral summary:hover { transform: translateX(5px); background: #1e293b; color: #dfb434; }
+
+/* actif reste dore */
+html body .menu-lateral button.actif, html body .menu-lateral button.actif:hover { background: #dfb434; color: #111a2e; }

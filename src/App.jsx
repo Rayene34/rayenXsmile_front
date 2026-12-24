@@ -33,6 +33,7 @@ import Historique from './components/Historique.jsx';
 import Referentiels from './components/Referentiels.jsx';
 import Annuaires from './components/Annuaires.jsx';
 import Comptes from './components/Comptes.jsx';
+import Menu from './components/Menu.jsx';
 import FicheTechnique from './components/FicheTechnique.jsx';
 import Dashboard from './components/Dashboard.jsx';
 // ANALYTICS_MODULE4_V1
@@ -61,7 +62,7 @@ const TABS = [
     { id: 'accessoires', label: 'Stock accessoires' },
     { id: 'consommables', label: 'Stock consommables' },
     { id: 'pieces', label: 'Pieces de rechange' },
-  { id: 'indisponibles', label: 'Matériel non disponible' },
+  { id: 'indisponibles', label: 'Matériel hors service' },
   { id: 'historique', label: 'Historique' },
   { id: 'referentiels', label: 'Référentiels' },
   { id: 'annuaires', label: 'Annuaires' },
@@ -288,13 +289,7 @@ export default function App() {
         <h2 className="title">Gestion du matériel</h2>
         <p className="subtitle">Caméras intra-orales, PC et iPad du laboratoire Smile.</p>
 
-        <nav className="tabs">
-          {TABS.map((t) => (
-            <button key={t.id} className={`tab ${tab === t.id ? 'active' : ''}`} onClick={() => setTab(t.id)}>
-              {t.label}{!['dashboard', 'controle', 'affectations', 'restitutions', 'accessoires', 'consommables', 'pieces', 'controle_pc', 'attente_praticiens', 'analytics', 'contrats', 'ged', 'leasing', 'suivi_ca', 'sav', 'referentiels', 'annuaires', 'comptes'].includes(t.id) ? ` · ${counts[t.id]}` : ''}
-            </button>
-          ))}
-        </nav>
+        <Menu items={TABS} actif={tab} onChoisir={setTab} libelle={(t) => <>{t.label}{!['dashboard', 'controle', 'affectations', 'restitutions', 'accessoires', 'consommables', 'pieces', 'controle_pc', 'attente_praticiens', 'analytics', 'contrats', 'ged', 'leasing', 'suivi_ca', 'sav', 'referentiels', 'annuaires', 'comptes'].includes(t.id) ? ` · ${counts[t.id]}` : ''}</>} />
 
         <section className="card">
           {!['deploye','historique','dashboard','controle','affectations','restitutions','accessoires','consommables','pieces','controle_pc','attente_praticiens', 'analytics', 'contrats', 'ged', 'leasing', 'suivi_ca', 'referentiels', 'annuaires', 'comptes'].includes(tab) && (

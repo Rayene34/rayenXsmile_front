@@ -1,3 +1,4 @@
+import './Parametres.css';
 import { useEffect, useState } from 'react';
 
 const SECTIONS = { marque: 'Marques', assurance: 'Assurances', organisme: 'Organismes de leasing' };
@@ -48,7 +49,7 @@ export default function Referentiels() {
   }
 
   return (
-    <div>
+    <div className="param">
       <h2>Référentiels</h2>
       {erreur && <p role="alert" style={{ color: '#EF4444' }}>{erreur}</p>}
       {!data ? <p>{erreur ? 'Chargement impossible.' : 'Chargement…'}</p> : Object.entries(SECTIONS).map(([type, titre]) => (

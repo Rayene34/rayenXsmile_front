@@ -635,6 +635,7 @@ export default function ParcActif({
 
                                 <td>
                                     <div className="pa-row-actions">
+<label className="pa-plus"><input type="checkbox" aria-label="Voir plus d’actions" /></label>
 
                                         <button onClick={()=>onView?.(m)}>
                                             Fiche
@@ -697,6 +698,13 @@ export default function ParcActif({
                                         )}>
                                             PV restitution
                                         </button>
+<button type="button" onClick={()=>{
+    const id=String(m.teamviewerId||'').replace(/\D/g,'');
+    if(!id) return window.alert('Aucun identifiant TeamViewer : clique sur Modifier pour le renseigner.');
+    window.open('https://start.teamviewer.com/'+id,'_blank','noopener');
+}}>
+    Connexion RMM
+</button>
 
                                     </div>
                                 </td>

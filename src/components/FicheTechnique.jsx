@@ -471,7 +471,10 @@ export default function FicheTechnique({
             )) : <p>Aucun mouvement individuel disponible.</p>
           ) : (
             <div className="ft-grid">
-              {(fields[tab] || []).map(([label, value]) => (
+              {(fields[tab] || []).filter(([l]) => ({
+                  camera: ['Identifiant interne','Fabricant','Modèle','Numéro de série','Catégorie','Statut',"Prix d'achat",'Dernière modification','Remarques'],
+                  cabinet: ['Cabinet / Docteur','Téléphone'],
+                }[tab]?.includes(l) ?? true)).map(([label, value]) => (
                 <div className="ft-field" key={label}>
                   <small>{label}</small>
                   <strong className={value == null || value === '' ? 'empty' : ''}>
@@ -481,6 +484,9 @@ export default function FicheTechnique({
               ))}
             </div>
           )}
+            {tab === 'historique' && (
+              <label className="ft-plus"><input type="checkbox" aria-label="Voir plus d’historique" /></label>
+            )}
         </div>
 
         

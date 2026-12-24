@@ -1,3 +1,5 @@
+import Assistant from './Assistant.jsx';
+import './Connexion.css';
 import { useEffect, useState } from 'react';
 
 export default function Connexion({ children }) {
@@ -37,22 +39,23 @@ export default function Connexion({ children }) {
 
   if (user === undefined) return <p>Chargement…</p>;
   if (!user) return (
-    <form onSubmit={connecter} style={{ maxWidth: 320, margin: '15vh auto', display: 'grid', gap: 12 }}>
-      <h2>Parc Smile</h2>
+    <div className="connexion-fond"><form className="connexion-carte" onSubmit={connecter}>
+      <div className="marque-cadre"><img className="connexion-logo" src="/logo-smile.png" alt="Smile" /><h2>Parc Smile</h2></div>
       <input type="email" placeholder="E-mail" autoComplete="username" required
         value={email} onChange={(e) => setEmail(e.target.value)} />
       <input type="password" placeholder="Mot de passe" autoComplete="current-password" required
         value={password} onChange={(e) => setPassword(e.target.value)} />
       <button>Se connecter</button>
       {erreur && <p role="alert" style={{ color: '#EF4444' }}>{erreur}</p>}
-    </form>
+    </form></div>
   );
   return (
     <>
-      <button onClick={deconnecter} style={{ position: 'fixed', right: 12, bottom: 12, zIndex: 50 }}>
+      <button className="deconnexion" onClick={deconnecter}>
         Déconnexion
       </button>
       {children}
+      <Assistant />
     </>
   );
 }
